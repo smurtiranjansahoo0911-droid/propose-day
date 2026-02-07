@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Forever 💍</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#b76e79,#f7c1cc,#fbe3e8);
+  overflow:hidden;
+  color:#fff;
+}
+
+/* MAIN CARD */
+.box{
+  max-width:880px;
+  margin:80px auto;
+  background:rgba(255,255,255,0.2);
+  backdrop-filter:blur(14px);
+  border-radius:32px;
+  padding:48px;
+  box-shadow:0 0 60px rgba(183,110,121,0.55);
+  text-align:center;
+}
+
+/* FALLING */
+.fall{
+  position:fixed;
+  top:-40px;
+  font-size:22px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+
+/* SPARKLES */
+.sparkle{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:#4cffc0;
+  border-radius:50%;
+  animation:sparkle 1.5s infinite alternate;
+}
+@keyframes sparkle{
+  from{opacity:0.3;transform:scale(0.5);}
+  to{opacity:1;transform:scale(1.4);}
+}
+
+/* RING */
+#ring{
+  opacity:0;
+  transform:scale(0);
+  transition:1.2s ease;
+  margin:30px auto;
+  position:relative;
+}
+#ring svg{
+  width:140px;
+}
+
+/* PROMISE CARD */
+.card{
+  perspective:1000px;
+  margin:40px auto;
+  width:320px;
+  height:180px;
+}
+.inner{
+  width:100%;
+  height:100%;
+  transition:transform 1s;
+  transform-style:preserve-3d;
+}
+.card:hover .inner{
+  transform:rotateY(180deg);
+}
+.face{
+  position:absolute;
+  inset:0;
+  border-radius:24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  backface-visibility:hidden;
+  background:linear-gradient(135deg,rgba(255,255,255,0.28),rgba(183,110,121,0.35));
+}
+.back{
+  transform:rotateY(180deg);
+}
+
+/* BUTTONS */
+.btn{
+  padding:14px 30px;
+  border:none;
+  border-radius:30px;
+  margin:12px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.yes{
+  background:#fff;
+  color:#b76e79;
+}
+.no{
+  background:transparent;
+  border:2px solid #fff;
+  color:#fff;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2022/02/23/audio_5b4b02f3b2.mp3">
+</audio>
+
+<div class="box">
+
+<h1>Happy Propose Day, CHIKY 💖</h1>
+
+<p>
+If distance could listen, it would know how loudly my heart chooses you every single day.<br>
+On this Propose Day, I don't have a ring or a knee in front of you — but I have a promise.<br>
+I choose you. Today. Tomorrow. Always.<br>
+Will you stay mine, even across the miles?
+</p>
+
+<p>
+CHIKY, I choose you in every moment — in calm and chaos, in silence and laughter.  
+You are the softness my soul rests in,  
+the only one my heart recognizes as home.  
+Not for now. Not for a phase.  
+But for forever.
+</p>
+
+<!-- RING -->
+<div id="ring">
+<svg viewBox="0 0 200 200">
+  <circle cx="100" cy="125" r="55" fill="none" stroke="#e6e6e6" stroke-width="12"/>
+  <ellipse cx="100" cy="70" rx="32" ry="22" fill="#1f8f6a"/>
+  <ellipse cx="100" cy="70" rx="32" ry="22" fill="none" stroke="#ffffff" stroke-width="4"/>
+</svg>
+</div>
+
+<button class="btn yes" onclick="showRing()">Reveal My Promise 💍</button>
+
+<!-- PROMISE CARD -->
+<div class="card">
+  <div class="inner">
+    <div class="face">If you say YES…</div>
+    <div class="face back">
+      I promise to choose you  
+      even when distance hurts,  
+      even when words fall short,  
+      and even when life tests us.
+    </div>
+  </div>
+</div>
+
+<h2>Will you be mine forever, CHIKY? 💖</h2>
+
+<button class="btn yes" onclick="yes()">YES 💞</button>
+<button class="btn no" id="no">NO 😅</button>
+
+<p style="margin-top:40px;font-style:italic;">
+📸 Screenshot this moment…  
+<br>This is where our forever begins.
+</p>
+
+<p style="margin-top:20px;font-weight:bold;">
+— Yours, Spandan 💫
+</p>
+
+</div>
+
+<script>
+function showRing(){
+  let r=document.getElementById("ring");
+  r.style.opacity=1;
+  r.style.transform="scale(1)";
+
+  for(let i=0;i<12;i++){
+    let s=document.createElement("div");
+    s.className="sparkle";
+    s.style.left=(90+Math.random()*20)+"px";
+    s.style.top=(40+Math.random()*20)+"px";
+    document.getElementById("ring").appendChild(s);
+  }
+}
+
+function yes(){
+  alert("I knew it… my forever 💖");
+}
+
+document.getElementById("no").onmouseover=()=>{
+  let n=document.getElementById("no");
+  n.style.position="absolute";
+  n.style.left=Math.random()*80+"%";
+  n.style.top=Math.random()*80+"%";
+};
+
+// FALLING ROSES & SPARKLES
+setInterval(()=>{
+  let f=document.createElement("div");
+  f.className="fall";
+  f.style.left=Math.random()*100+"%";
+  f.style.animationDuration=(3+Math.random()*5)+"s";
+  f.innerHTML=Math.random()>0.5?"🌹":"✨";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),9000);
+},280);
+</script>
+
+</body>
+</html>
